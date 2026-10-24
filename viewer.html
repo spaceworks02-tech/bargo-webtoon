@@ -100,6 +100,13 @@
 
     .side { display: none; }
 
+    /* 그래옹농장 영농일지: 청록 포인트 */
+    body.farm { --ember: #2EC4B6; }
+    body.farm .ep-link:hover { background: rgba(46,196,182,.06); }
+    body.farm .ep-link.current { background: rgba(46,196,182,.1); }
+    body.farm .ep-head { background: radial-gradient(ellipse at 50% 120%, rgba(46,196,182,.2), transparent 60%), var(--black); }
+    .ep-head a, .credit a { color: var(--ember); border-bottom: 1px solid currentColor; }
+
     @media (max-width: 480px) {
       .next-card img { width: 108px; }
       .nav-btn { font-size: 13px; }
@@ -164,6 +171,7 @@
       .ep-end { padding: 48px 20px 64px; }
       .next-card { flex-direction: column; align-items: stretch; }
       .next-card img { width: 100%; }
+      body.farm { background: radial-gradient(ellipse at 70% 110%, rgba(46,196,182,.16), transparent 55%), var(--black); }
     }
   </style>
 </head>
@@ -176,7 +184,7 @@
       <div class="screen" id="screen">
         <header class="bar top" id="topbar">
           <div class="bar-inner">
-            <a class="icon-btn" href="index.html#episodes" aria-label="회차 목록으로">←</a>
+            <a class="icon-btn home-link" href="index.html#episodes" aria-label="회차 목록으로">←</a>
             <div class="bar-title">
               <div class="bar-series" id="barSeries"></div>
               <div class="bar-ep" id="barEp"></div>
@@ -192,7 +200,7 @@
         <footer class="bar bottom" id="bottombar">
           <div class="bar-inner">
             <button class="nav-btn" id="prevBtn">‹ 이전화</button>
-            <a class="nav-btn list" href="index.html#episodes">목록</a>
+            <a class="nav-btn list home-link" href="index.html#episodes">목록</a>
             <button class="nav-btn" id="nextBtn">다음화 ›</button>
           </div>
         </footer>
@@ -205,14 +213,20 @@
 
   <script src="episodes.js"></script>
   <script>
-    const EPS = window.EPISODES;
     const params = new URLSearchParams(location.search);
+    // ?s=farm 이면 그래옹농장 영농일지, 없으면 쿡캠 웹툰
+    const FARM = params.get('s') === 'farm';
+    const EPS = FARM ? window.FARM_EPISODES : window.EPISODES;
+    const HOME = FARM ? 'farm.html#episodes' : 'index.html#episodes';
+    const url = e => `viewer.html?${FARM ? 's=farm&' : ''}ep=${e.id}`;
+    if (FARM) document.body.classList.add('farm');
+    document.querySelectorAll('.home-link').forEach(a => a.href = HOME);
     let idx = EPS.findIndex(e => e.id === params.get('ep'));
     if (idx < 0) idx = EPS.findIndex(e => e.id === '1');
     const ep = EPS[idx], prev = EPS[idx - 1], next = EPS[idx + 1];
     const pad = n => String(n).padStart(3, '0');
     const src = (e, n) => `assets/comic/${e.dir ? e.dir + '/' : ''}${pad(n)}.jpg`;
-    const go = e => { location.href = `viewer.html?ep=${e.id}`; };
+    const go = e => { location.href = url(e); };
     const desk = matchMedia('(min-width: 900px)');
     desk.addEventListener('change', () => location.reload());
 
@@ -221,7 +235,7 @@
     document.getElementById('barEp').innerHTML = `<em>${ep.label}</em>${ep.title}`;
     document.getElementById('epHead').innerHTML =
       `<div class="eyebrow">${ep.id === 'pilot' ? 'Pilot' : 'Episode ' + ep.id}</div>
-       <h1>${ep.title}</h1><p>${ep.series} · ${ep.label}<br>${ep.desc}</p>`;
+       <h1>${ep.title}</h1><p>${ep.series} · ${ep.label}<br>${FARM ? ep.date : ep.desc}</p>`;
 
     const reader = document.getElementById('reader');
     for (let n = 1; n <= ep.pages; n++) {
@@ -233,31 +247,31 @@
     }
 
     const card = (e, kind) => `
-      <a class="next-card" href="viewer.html?ep=${e.id}">
+      <a class="next-card" href="${url(e)}">
         <img src="${e.thumb}" alt="">
-        <div><div class="k">${kind} · ${e.label}</div><div class="t">${e.title}</div><div class="d">${e.desc}</div></div>
+        <div><div class="k">${kind} · ${e.label}</div><div class="t">${e.title}</div><div class="d">${FARM ? e.date : e.desc}</div></div>
       </a>`;
     document.getElementById('epEnd').innerHTML = `
       <div class="done">E N D</div>
       <h2>${ep.label} 「${ep.title}」 끝</h2>
       ${next ? card(next, '다음화') : '<p class="soon">다음 이야기가 곧 이어집니다.</p>'}
-      <a class="back-home" href="index.html#episodes">전체 회차 목록 보기</a>
-      <div class="credit">${ep.credit || ''}</div>`;
+      <a class="back-home" href="${HOME}">전체 회차 목록 보기</a>
+      <div class="credit">${FARM ? `원작 <strong>그래옹농장</strong> 네이버 블로그 연재<br><a href="https://blog.naver.com/graeong/${ep.post}" target="_blank" rel="noopener">블로그 원문 보기 ↗</a>` : ep.credit || ''}</div>`;
 
     const epLinks = EPS.map(e => `
-      <a href="viewer.html?ep=${e.id}" class="ep-link ${e === ep ? 'current' : ''}">
+      <a href="${url(e)}" class="ep-link ${e === ep ? 'current' : ''}">
         <img src="${e.thumb}" alt=""><div><div class="s-label">${e.label}</div><div class="s-title">${e.title}</div></div>
       </a>`).join('');
 
     // 넓은 화면 왼쪽 정보 패널
     document.getElementById('side').innerHTML = `
-      <a class="side-home" href="index.html#episodes">← 회차 목록</a>
+      <a class="side-home" href="${HOME}">← 회차 목록</a>
       <div class="side-series">${ep.series}</div>
       <h1><em>${ep.label}</em>${ep.title}</h1>
-      <p class="side-desc">${ep.desc}</p>
+      <p class="side-desc">${FARM ? ep.date : ep.desc}</p>
       <div class="side-nav">
-        <button class="nav-btn" ${prev ? '' : 'disabled'} onclick="${prev ? `location.href='viewer.html?ep=${prev.id}'` : ''}">‹ 이전화</button>
-        <button class="nav-btn" ${next ? '' : 'disabled'} onclick="${next ? `location.href='viewer.html?ep=${next.id}'` : ''}">다음화 ›</button>
+        <button class="nav-btn" ${prev ? '' : 'disabled'} onclick="${prev ? `location.href='${url(prev)}'` : ''}">‹ 이전화</button>
+        <button class="nav-btn" ${next ? '' : 'disabled'} onclick="${next ? `location.href='${url(next)}'` : ''}">다음화 ›</button>
       </div>
       <h3>전체 회차</h3>${epLinks}
       <p class="side-key">← → 키로 이전화·다음화</p>`;
@@ -303,7 +317,7 @@
     reader.addEventListener('click', () => setHidden(!bars[0].classList.contains('hide')));
 
     // 이어보기 기록 (브라우저별, 실패해도 무시)
-    try { localStorage.setItem('cookcamWebtoonLast', ep.id); } catch (e) {}
+    try { localStorage.setItem(FARM ? 'farmWebtoonLast' : 'cookcamWebtoonLast', ep.id); } catch (e) {}
   </script>
 </body>
 </html>

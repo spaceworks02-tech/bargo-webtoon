@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>그래옹농장 영농일지 — 웹툰</title>
+  <meta name="description" content="여주로 이주해 가지 농사를 시작한 농부의 기록, 그래옹농장 영농일지 웹툰 전 회차.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;700&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0B1413; --panel: #11201E; --teal: #2EC4B6; --sun: #F4D03F;
+      --white: #EEF5F2; --gray: #2E4643; --gray-light: #8FA7A2;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: 'Noto Sans KR', sans-serif; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 64px; padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      background: rgba(11,20,19,.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray);
+    }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: .08em; font-size: 15px; white-space: nowrap; }
+    .logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-links a { font-size: 13px; padding: 8px 14px; border: 1px solid var(--gray); border-radius: 999px; color: var(--gray-light); white-space: nowrap; }
+    .nav-links a:hover { border-color: var(--teal); color: var(--teal); }
+
+    #hero {
+      min-height: 92vh; padding: 120px 48px 72px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .tag { font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--teal); }
+    h1 { font-size: clamp(44px, 7vw, 92px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; margin: 20px 0 24px; }
+    h1 em { font-style: normal; color: var(--teal); }
+    .sub { font-size: 16px; color: var(--gray-light); line-height: 1.9; max-width: 520px; }
+    .actions { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+    .btn { padding: 14px 28px; border-radius: 999px; font-size: 14px; font-weight: 700; border: 1px solid var(--gray); }
+    .btn.primary { background: var(--teal); border-color: var(--teal); color: var(--black); }
+    .btn:not(.primary):hover { border-color: var(--teal); color: var(--teal); }
+    .stats { display: flex; gap: 32px; margin-top: 44px; }
+    .stats b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 28px; color: var(--white); }
+    .stats span { font-size: 12px; color: var(--gray-light); }
+    .hero-art { position: relative; justify-self: center; width: min(380px, 100%); }
+    .hero-art img { width: 100%; display: block; border-radius: 18px; box-shadow: 0 30px 90px rgba(0,0,0,.5), 0 0 0 1px var(--gray); transform: rotate(2deg); }
+    .hero-art::before {
+      content: ''; position: absolute; inset: 10% -14% -6% 14%; border-radius: 24px; z-index: -1;
+      background: radial-gradient(circle at 50% 40%, rgba(46,196,182,.35), transparent 70%);
+    }
+
+    #episodes { max-width: 1200px; margin: 0 auto; padding: 96px 48px 120px; }
+    .eps-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+    .eyebrow { font-size: 13px; color: var(--teal); letter-spacing: .1em; margin-bottom: 16px; }
+    .eps-title { font-size: clamp(28px, 4vw, 48px); font-weight: 900; letter-spacing: -.02em; }
+    .eps-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .continue { padding: 10px 18px; background: var(--teal); color: var(--black); font-size: 13px; font-weight: 700; border-radius: 999px; }
+    .sort { display: flex; border: 1px solid var(--gray); border-radius: 999px; overflow: hidden; }
+    .sort button { font-size: 13px; padding: 9px 16px; color: var(--gray-light); }
+    .sort button.on { background: var(--white); color: var(--black); font-weight: 700; }
+    .year { font-family: 'Space Grotesk', sans-serif; font-size: 13px; letter-spacing: .18em; color: var(--sun); margin: 48px 0 16px; }
+    .year:first-child { margin-top: 0; }
+    .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px 20px; }
+    .grid a { display: block; }
+    .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .grid a:hover .thumb img { transform: scale(1.06); }
+    .new { position: absolute; top: 8px; left: 8px; background: var(--teal); color: var(--black); font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 3px 8px; border-radius: 4px; }
+    .ep-no { font-family: 'Space Grotesk', sans-serif; font-size: 12px; letter-spacing: .12em; color: var(--teal); margin: 12px 0 4px; }
+    .ep-title { font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .grid a:hover .ep-title { color: var(--teal); }
+    .ep-date { font-size: 12px; color: var(--gray-light); margin-top: 4px; }
+
+    .other { max-width: 1200px; margin: 0 auto; padding: 0 48px 96px; }
+    .other a {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 28px 32px; border: 1px solid var(--gray); border-radius: 16px; background: var(--panel);
+    }
+    .other a:hover { border-color: #FF7A29; }
+    .other small { display: block; font-size: 12px; color: var(--gray-light); margin-bottom: 6px; }
+    .other strong { font-size: 20px; }
+    .other span { color: #FF7A29; font-size: 14px; white-space: nowrap; }
+
+    footer { border-top: 1px solid var(--gray); padding: 40px 48px; text-align: center; font-size: 12px; color: var(--gray-light); line-height: 2; }
+    footer a { color: var(--teal); }
+
+    @media (max-width: 860px) {
+      nav { padding: 0 16px; }
+      .nav-links a.hide-m { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 104px 16px 48px; gap: 40px; min-height: 0; }
+      .hero-art { width: min(300px, 80%); }
+      #episodes { padding: 64px 16px 80px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
+      .ep-title { font-size: 14px; }
+      .other { padding: 0 16px 64px; }
+      .other a { padding: 20px; }
+      .other strong { font-size: 17px; }
+      footer { padding: 32px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="logo" href="farm.html">BARGO<span>_WEBTOON</span></a>
+    <div class="nav-links">
+      <a href="#episodes">회차 목록</a>
+      <a class="hide-m" href="https://blog.naver.com/graeong" target="_blank" rel="noopener">블로그</a>
+      <a href="index.html">쿡캠 웹툰</a>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div>
+      <div class="tag">Graeong Farm · 영농일지 웹툰</div>
+      <h1>그래옹농장<br><em>영농일지.</em></h1>
+      <p class="sub">여주로 이주해 가지 농사를 시작한 농부의 기록.<br>밭에서 찍은 실제 사진을 한 화 다섯 컷의 웹툰으로 다시 그렸습니다.</p>
+      <div class="actions">
+        <a class="btn primary" href="viewer.html?s=farm&ep=1">1화부터 보기</a>
+        <a class="btn" id="heroLatest" href="#episodes">최신화 보기</a>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hero-art"><img src="assets/comic/farm03/001.jpg" alt="밀짚모자를 쓴 농부가 밭에서 뛰어오르는 장면"></div>
+  </section>
+
+  <section id="episodes">
+    <div class="eps-head">
+      <div>
+        <div class="eyebrow">회차 목록</div>
+        <h2 class="eps-title">전체 회차</h2>
+      </div>
+      <div class="eps-tools">
+        <a class="continue" id="continueBtn" hidden></a>
+        <div class="sort" role="group" aria-label="정렬">
+          <button data-sort="desc" class="on">최신순</button>
+          <button data-sort="asc">1화부터</button>
+        </div>
+      </div>
+    </div>
+    <div id="epsList"></div>
+  </section>
+
+  <section class="other">
+    <a href="index.html#episodes">
+      <div><small>바르고 웹툰 · 다른 시리즈</small><strong>인생은 고기서 고기까지</strong></div>
+      <span>보러 가기 →</span>
+    </a>
+  </section>
+
+  <footer>
+    원작 네이버 블로그 <a href="https://blog.naver.com/graeong" target="_blank" rel="noopener">그래옹농장</a> 연재 웹툰<br>
+    회차 번호·제목·날짜는 블로그 게시 기준입니다.
+  </footer>
+
+  <script src="episodes.js"></script>
+  <script>
+    (function () {
+      const EPS = window.FARM_EPISODES, latest = EPS[EPS.length - 1];
+      const url = e => `viewer.html?s=farm&ep=${e.id}`;
+      const heroLatest = document.getElementById('heroLatest');
+      heroLatest.href = url(latest);
+      heroLatest.textContent = `최신화 보기 · ${latest.label}`;
+      const years = [...new Set(EPS.map(e => e.year))];
+      document.getElementById('stats').innerHTML =
+        `<div><b>${EPS.length}</b><span>회차</span></div><div><b>${EPS.length * 5}</b><span>컷</span></div><div><b>${years.length}</b><span>년째 농사</span></div>`;
+
+      const list = document.getElementById('epsList');
+      function render(order) {
+        const ys = order === 'asc' ? years : years.slice().reverse();
+        list.innerHTML = ys.map(y => {
+          let items = EPS.filter(e => e.year === y);
+          if (order !== 'asc') items = items.reverse();
+          return `<div class="year">${y}년차</div><ol class="grid">${items.map(e => `
+            <li><a href="${url(e)}">
+              <div class="thumb"><img src="${e.thumb}" alt="${e.label} ${e.title}" loading="lazy">${e === latest ? '<span class="new">NEW</span>' : ''}</div>
+              <div class="ep-no">EPISODE ${e.id}</div>
+              <div class="ep-title">${e.title}</div>
+              <div class="ep-date">${e.date}</div>
+            </a></li>`).join('')}</ol>`;
+        }).join('');
+      }
+      render('desc');
+      document.querySelectorAll('.sort button').forEach(b => b.onclick = () => {
+        document.querySelectorAll('.sort button').forEach(x => x.classList.toggle('on', x === b));
+        render(b.dataset.sort);
+      });
+      try {
+        const last = EPS.find(e => e.id === localStorage.getItem('farmWebtoonLast'));
+        if (last) {
+          const c = document.getElementById('continueBtn');
+          c.href = url(last); c.textContent = `이어보기 · ${last.label}`; c.hidden = false;
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
