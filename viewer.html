@@ -228,6 +228,7 @@
   <nav class="sheet" id="sheet"><h3>회차 선택</h3><div id="sheetList"></div></nav>
 
   <script src="episodes.js"></script>
+  <script src="assets/comic/sizes.js"></script>
   <script>
     const params = new URLSearchParams(location.search);
     // ?s=farm 이면 그래옹농장 영농일지, 없으면 쿡캠 웹툰
@@ -241,7 +242,9 @@
     if (idx < 0) idx = EPS.findIndex(e => e.id === '1');
     const ep = EPS[idx], prev = EPS[idx - 1], next = EPS[idx + 1];
     const pad = n => String(n).padStart(3, '0');
-    const src = (e, n) => `assets/comic/${e.dir ? e.dir + '/' : ''}${pad(n)}.jpg`;
+    const SIZES = (window.COMIC_SIZES || {});
+    const WEBP = ep => ep.ext === 'webp' && Array.isArray(SIZES[ep.dir]);
+    const src = (e, n) => `assets/comic/${e.dir ? e.dir + '/' : ''}${pad(n)}.${WEBP(e) ? 'webp' : 'jpg'}`;
     const go = e => { location.href = url(e); };
     const desk = matchMedia('(min-width: 900px)');
     desk.addEventListener('change', () => location.reload());
@@ -254,11 +257,16 @@
        <h1>${ep.title}</h1><p>${ep.series} · ${ep.label}<br>${FARM ? ep.date : ep.desc}</p>`;
 
     const reader = document.getElementById('reader');
-    for (let n = 1; n <= ep.pages; n++) {
+    // WebP 조각이면 크기를 미리 알려 줘서 지연 로딩이 제대로 되고 화면이 밀리지 않게 함
+    const parts = WEBP(ep) ? SIZES[ep.dir] : null;
+    const count = parts ? parts.length : ep.pages;
+    for (let n = 1; n <= count; n++) {
       const img = new Image();
-      img.src = src(ep, n);
-      img.alt = `${ep.series} ${ep.label} - ${n}페이지`;
+      if (parts) { img.width = parts[n - 1][0]; img.height = parts[n - 1][1]; }
       if (n > 2) img.loading = 'lazy';
+      img.decoding = 'async';
+      img.src = src(ep, n);
+      img.alt = parts ? (n === 1 ? `${ep.series} ${ep.label}` : '') : `${ep.series} ${ep.label} - ${n}페이지`;
       reader.appendChild(img);
     }
 
