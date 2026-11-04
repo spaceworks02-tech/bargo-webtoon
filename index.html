@@ -128,6 +128,15 @@
       z-index: 0;
     }
 
+    #hero .hero-bg {
+      position: absolute; top: 0; bottom: 0; right: 0; z-index: 0;
+      aspect-ratio: 896 / 1200; max-width: 70%;
+      background: url('assets/hero/ep1-campfire.webp') center top / cover no-repeat;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%), linear-gradient(180deg, #000 70%, transparent 100%);
+      -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 38%), linear-gradient(180deg, #000 70%, transparent 100%); mask-composite: intersect;
+      opacity: 0.9;
+    }
+    .hero-actions a { white-space: nowrap; }
     canvas#flame {
       position: absolute;
       top: 0; left: 0;
@@ -696,6 +705,9 @@
       footer { flex-direction: column; text-align: center; }
       .footer-info { text-align: center; }
       .scroll-hint { display: none; }
+      #hero .hero-bg { left: 0; max-width: none; aspect-ratio: auto; background-position: 38% top; opacity: 0.75;
+        -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 72%); mask-image: linear-gradient(180deg, #000 35%, transparent 72%); }
+      .hero-actions { flex-wrap: wrap; }
     }
 
     /* 회차 목록 */
@@ -775,6 +787,7 @@
 
   <!-- 히어로 -->
   <section id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <canvas id="flame"></canvas>
     <div class="hero-tag">CookCam Original Webtoon · Pilot 「불꽃 속의 여유」</div>
     <h1 class="hero-title">
