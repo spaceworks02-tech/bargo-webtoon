@@ -3,7 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>불꽃 속의 여유 — CookCam Original Drama Webtoon</title>
+  <title>인생은 고기서 고기까지 — CookCam Original Webtoon</title>
+  <meta name="description" content="웹툰 회사를 그만둔 이고기가 캠핑장 숯불 앞에서 만나는 사람들의 이야기. 파일럿 「불꽃 속의 여유」와 본편 전 회차를 무료로 볼 수 있습니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="바르고 웹툰">
+  <meta property="og:title" content="인생은 고기서 고기까지 — 쿡캠 웹툰">
+  <meta property="og:description" content="웹툰 회사를 그만둔 이고기가 캠핑장 숯불 앞에서 만나는 사람들의 이야기. 파일럿 「불꽃 속의 여유」와 본편 전 회차를 무료로 볼 수 있습니다.">
+  <meta property="og:url" content="https://webtoon.bargo2023.co.kr/">
+  <meta property="og:image" content="https://webtoon.bargo2023.co.kr/assets/og/og-cookcam.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;400;700&display=swap');
 
@@ -140,6 +153,7 @@
       line-height: 1.2;
       letter-spacing: -0.01em;
       margin-bottom: 36px;
+      word-break: keep-all;
     }
     .hero-title em {
       font-style: normal;
@@ -158,6 +172,8 @@
     }
 
     .hero-actions { position: relative; z-index: 1; display: flex; gap: 16px; align-items: center; }
+    /* 한글이 글자 단위로 끊기지 않게 (좁은 화면) */
+    .hero-tag, .hero-sub, .hero-actions a, .footer-info, .footer-sites { word-break: keep-all; }
     .btn-primary {
       padding: 16px 40px;
       background: var(--ember);
@@ -614,7 +630,7 @@
     /* CTA */
     #cta { background: var(--black); text-align: center; padding: 180px 48px; }
     .cta-label { font-size: 11px; letter-spacing: 0.2em; color: var(--ember); text-transform: uppercase; margin-bottom: 32px; font-family: 'Space Grotesk', sans-serif; }
-    .cta-title { font-size: clamp(36px, 6vw, 84px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 48px; }
+    .cta-title { font-size: clamp(36px, 6vw, 84px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 48px; word-break: keep-all; }
     .cta-title em { font-style: normal; display: block; color: var(--ember); }
 
     footer {
@@ -626,6 +642,13 @@
     .footer-logo { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; }
     .footer-logo span { color: var(--ember); }
     .footer-info { font-size: 12px; color: var(--gray-light); text-align: right; line-height: 1.8; }
+    /* 위로 가기 버튼(오른쪽 아래 고정)이 맨 아래 글자를 가리지 않게 여백 확보 */
+    footer { padding-bottom: 120px; }
+    .footer-sites { flex-basis: 100%; font-size: 12px; color: var(--gray-light); line-height: 1.8; }
+    .footer-sites a { color: var(--white); text-decoration: none; }
+    .footer-sites a:hover { color: var(--ember); }
+    .inline-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .inline-link:hover { color: var(--ember); }
 
     #top-btn {
       position: fixed; bottom: 36px; right: 36px;
@@ -753,14 +776,14 @@
   <!-- 히어로 -->
   <section id="hero">
     <canvas id="flame"></canvas>
-    <div class="hero-tag">CookCam Original Drama · Webtoon Adaptation</div>
+    <div class="hero-tag">CookCam Original Webtoon · Pilot 「불꽃 속의 여유」</div>
     <h1 class="hero-title">
-      불꽃 속의<br>
-      <em>여유.</em>
+      인생은<br>
+      <em>고기서 고기까지.</em>
     </h1>
     <p class="hero-sub">
-      각박한 하루에 지친 사람들이 캠프파이어 앞에 모여 앉는다.<br>
-      타오르는 불씨 속에서, 식어 있던 마음이 다시 데워진다.
+      웹툰 회사를 그만둔 이고기가 캠핑장 숯불 앞에서 만나는 사람들의 이야기.<br>
+      매 화 한 사람이 불 앞에 앉습니다.
     </p>
     <div class="hero-actions">
       <a href="viewer.html?ep=1" class="btn-primary">1화부터 보기</a>
@@ -781,7 +804,7 @@
     </p>
     <p class="manifesto-note reveal reveal-delay-1">
       쿡캠 오리지널 힐링 드라마 「불꽃 속의 여유」의 세계관을 그대로 이어받아,
-      AI 작화로 제작한 웹툰입니다. 화면의 색감과 톤을 원작 영상과 통일해
+      AI 작화로 제작한 웹툰입니다. 화면의 색감과 톤을 <a class="inline-link" href="https://drama.bargo2023.co.kr">원작 영상</a>과 통일해
       작품이 전하려던 메시지와 정서를 그대로 지켰습니다.
     </p>
   </section>
@@ -791,7 +814,7 @@
   <!-- 로그라인 -->
   <section id="logline">
     <div class="logline-header">
-      <h2 class="logline-title reveal">이야기,<br>불꽃 속의 여유</h2>
+      <h2 class="logline-title reveal">파일럿,<br>불꽃 속의 여유</h2>
       <div class="logline-body reveal reveal-delay-1">
         야근과 실적 압박에 지쳐가던 <strong>유진</strong>은 대학 시절 후배 <strong>도현</strong>의 제안으로
         얼떨결에 캠핑을 떠난다. 도현의 동생 <strong>소라</strong>, 캠핑장을 운영하는 전직 소방관 <strong>기준</strong>과
@@ -947,7 +970,7 @@
 
   <!-- OST -->
   <section id="ost">
-    <div class="section-number">02 — 오리지널 사운드트랙</div>
+    <div class="section-number">01 — 오리지널 사운드트랙</div>
     <h2 class="ost-title reveal">인생은, 고기서 고기까지.</h2>
     <p class="ost-sub reveal reveal-delay-1">
       1화 「불 피우는 법」의 테마곡<br>
@@ -971,7 +994,7 @@
   <section id="brand">
     <div class="brand-grid">
       <div>
-        <div class="brand-eyebrow reveal">01 — 원작 이야기</div>
+        <div class="brand-eyebrow reveal">02 — 원작 이야기</div>
         <h2 class="brand-title reveal reveal-delay-1">캠핑 요리 문화를<br>혁신하는 브랜드, 쿡캠</h2>
         <p class="brand-body reveal reveal-delay-2">
           「불꽃 속의 여유」는 캠핑 요리 브랜드 <strong>쿡캠</strong>이 제작한 오리지널 힐링 드라마입니다.
@@ -1037,9 +1060,10 @@
   <footer>
     <div class="footer-logo">COOKCAM<span>_WEBTOON</span></div>
     <div class="footer-info">
-      쿡캠 오리지널 드라마 「불꽃 속의 여유」 웹툰 각색<br>
-      2026 경남 CKL 콘텐츠 창작캠프 · 창원문성대학교 웹툰그래픽과 RISE
+      쿡캠 오리지널 웹툰 「인생은 고기서 고기까지」<br>
+      파일럿 「불꽃 속의 여유」 — 쿡캠 오리지널 드라마 웹툰 각색 · 2026 경남 CKL 콘텐츠 창작캠프 · 창원문성대학교 웹툰그래픽과 RISE
     </div>
+    <div class="footer-sites">BARGO 사이트 · <a href="https://apps.bargo2023.co.kr">앱·게임</a> · <a href="https://books.bargo2023.co.kr">책</a> · <a href="https://webtoon.bargo2023.co.kr">웹툰</a> · <a href="https://drama.bargo2023.co.kr">드라마</a> · <a href="https://ai.bargo2023.co.kr">AI</a></div>
   </footer>
 
   <script src="episodes.js"></script>
